@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "இம்பல்ஸ் தூண்டிகள்",
   "A tick when you break a block, as in Bedrock.": "நீங்கள் ஒரு தொகுதியை உடைக்கும்போது அது Bedrock போல அதிரும்.",
   "A short buzz when you split a stack, as in Bedrock.": "ஸ்டாக்கைப் பிரிக்கும்போது சிறு அதிர்வு, Bedrock போல.",
-  "An Xbox One controller's triggers buzz with its handles.": "Xbox One கட்டுப்படுத்தியின் தூண்டிகள் அதன் பிடிகளுடன் சேர்ந்து அதிரும்."
+  "An Xbox One controller's triggers buzz with its handles.": "Xbox One கட்டுப்படுத்தியின் தூண்டிகள் அதன் பிடிகளுடன் சேர்ந்து அதிரும்.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

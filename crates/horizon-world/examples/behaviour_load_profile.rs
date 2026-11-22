@@ -1,6 +1,6 @@
 //! Measure registry and behaviour load times using prepared client resources.
 //! `behaviour_load_profile RESOURCES [CACHE_DIR]`: with CACHE_DIR, loads use and
-//! refresh the snapshot there, as the client does with its `.horizon-cache`.
+//! refresh the snapshot there, as the client does with its `.cache`.
 use horizon_world::level::{Behaviours, data::load_registry};
 use std::{path::Path, time::Instant};
 

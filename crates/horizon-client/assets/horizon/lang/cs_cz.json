@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Impulzní spouště",
   "A tick when you break a block, as in Bedrock.": "Když rozbijete blok, zavibruje, jako v Bedrocku.",
   "A short buzz when you split a stack, as in Bedrock.": "Krátké zavibrování při rozdělení stohu, jako v Bedrocku.",
-  "An Xbox One controller's triggers buzz with its handles.": "Spouště ovladače Xbox One vibrují spolu s jeho madly."
+  "An Xbox One controller's triggers buzz with its handles.": "Spouště ovladače Xbox One vibrují spolu s jeho madly.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

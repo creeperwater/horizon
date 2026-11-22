@@ -196,7 +196,7 @@ pub fn main_with(
                     horizon_mod_wasm::Refusal::CompileUnavailable { member, budget, why } => {
                         Text::translate_with_fallback(
                             "horizon.wasm.compile_unavailable",
-                            "%s: cannot enforce the %s second compilation budget: %s. Restore a private writable .horizon-cache/wasm directory and a working compiler executable.",
+                            "%s: cannot enforce the %s second compilation budget: %s. Restore a private writable .cache/wasm directory and a working compiler executable.",
                             &[Text::literal(member), Text::literal(budget.limit.as_secs_f64().to_string()), Text::literal(why)],
                         ).plain()
                     }

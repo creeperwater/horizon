@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Tarzhoù impuls",
   "A tick when you break a block, as in Bedrock.": "Pa torrit ur bloc'had e fiñv, evel e Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Ur fibrusadenn verr pa rannet ur bern, evel e Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "An tarzhoù war ur c'hontroller Xbox One a fiñv gant e zornadoù."
+  "An Xbox One controller's triggers buzz with its handles.": "An tarzhoù war ur c'hontroller Xbox One a fiñv gant e zornadoù.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

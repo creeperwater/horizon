@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Awọn titẹ impulsu",
   "A tick when you break a block, as in Bedrock.": "Nigbati o ba fọ bulọọki kan, o ngbọn, bii ni Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Gbigbọn kúkúrú nígbà tí o bá pín àkójọ kan, bíi ti Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Awọn titẹ Xbox One controller n gbọn pẹlu awọn ọwọ rẹ."
+  "An Xbox One controller's triggers buzz with its handles.": "Awọn titẹ Xbox One controller n gbọn pẹlu awọn ọwọ rẹ.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

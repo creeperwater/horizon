@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Իմպուլսային ձգաններ",
   "A tick when you break a block, as in Bedrock.": "Երբ կոտրում ես բլոկ, այն թրթռում է, ինչպես Bedrock-ում։",
   "A short buzz when you split a stack, as in Bedrock.": "Կարճ թրթռում, երբ բաժանում ես կույտը, ինչպես Bedrock-ում։",
-  "An Xbox One controller's triggers buzz with its handles.": "Xbox One կարգավորիչի ձգանները թրթռում են նրա բռնակների հետ միասին։"
+  "An Xbox One controller's triggers buzz with its handles.": "Xbox One կարգավորիչի ձգանները թրթռում են նրա բռնակների հետ միասին։",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

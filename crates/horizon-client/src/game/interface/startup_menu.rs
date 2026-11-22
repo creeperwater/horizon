@@ -1353,11 +1353,11 @@ impl Loading {
     }
 
     pub(super) fn draw_menu(&mut self, batch: &mut HudBatch) {
-        let logs = horizon_client::logging::recent_lines();
         let Some(gui) = &self.gui else {
             // The pack's screens do not exist yet: the boot screen holds the
-            // window, the wordmark and the console's lines while they load.
-            horizon_client::ui_theme::draw_boot(&self.boot, batch, &logs);
+            // window and the wordmark while they load. hfutmcpc fork: no
+            // on-screen log tail (the run.exe console and log file keep it).
+            horizon_client::ui_theme::draw_boot(&self.boot, batch, &[]);
             return;
         };
         // `Gui.setScreen` clears the focus of the screen it leaves

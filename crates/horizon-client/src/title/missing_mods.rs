@@ -305,6 +305,7 @@ impl Title {
     /// Polling is done once per rendered frame so filesystem work never blocks drawing.
     pub fn poll_backup(&mut self) {
         self.poll_realms();
+        self.poll_littleskin();
         self.poll_onboarding(std::time::Instant::now());
         self.poll_account();
         self.poll_optimize();

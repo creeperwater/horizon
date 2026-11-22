@@ -1170,7 +1170,7 @@ pub struct Frame<'a> {
     /// Block edits and chunk membership that can change the shader pack's shadow map.
     pub shadow_scene_revision: (u64, u64),
     /// Opt-in reuse of the shader pack's last shadow map when the key still matches
-    /// (`horizon-graphics.txt` `shadowCache`; off by default).
+    /// (`graphics.txt` `shadowCache`; off by default).
     pub shadow_cache: bool,
     /// Render distance in blocks (fog end).
     pub distance: f32,

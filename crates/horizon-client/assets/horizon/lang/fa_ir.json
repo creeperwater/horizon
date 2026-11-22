@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "ماشه‌های ضربه‌ای",
   "A tick when you break a block, as in Bedrock.": "وقتی بلوکی را می‌شکنید، مانند Bedrock می‌لرزد.",
   "A short buzz when you split a stack, as in Bedrock.": "هنگام تقسیم یک دسته، مانند Bedrock، کوتاه می‌لرزد.",
-  "An Xbox One controller's triggers buzz with its handles.": "ماشه‌های دسته Xbox One همراه با دسته‌های آن می‌لرزند."
+  "An Xbox One controller's triggers buzz with its handles.": "ماشه‌های دسته Xbox One همراه با دسته‌های آن می‌لرزند.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

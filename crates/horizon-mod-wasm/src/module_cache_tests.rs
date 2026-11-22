@@ -9,7 +9,7 @@ fn wasm(answer: i32) -> Vec<u8> {
 }
 fn fixture() -> (tempfile::TempDir, ModuleCache, Engine, Vec<u8>) {
     let dir = tempfile::tempdir().unwrap();
-    let cache = ModuleCache::new(dir.path().join(".horizon-cache/wasm"));
+    let cache = ModuleCache::new(dir.path().join(".cache/wasm"));
     (dir, cache, crate::runtime::engine().unwrap(), wasm(42))
 }
 fn entry(cache: &ModuleCache, engine: &Engine, bytes: &[u8]) -> PathBuf {
@@ -171,7 +171,7 @@ fn regular_file_root_always_falls_back() {
 #[test]
 fn stale_temporaries_are_removed_and_fresh_ones_kept() {
     let dir = tempfile::tempdir().unwrap();
-    let root = dir.path().join(".horizon-cache/wasm");
+    let root = dir.path().join(".cache/wasm");
     drop(ModuleCache::new(root.clone()));
     let stale = root.join(".1-0.tmp");
     let fresh = root.join(".2-0.tmp");
@@ -544,7 +544,7 @@ fn child_failures_refuse_without_unbounded_compilation() {
             );
             let diagnostic = error.to_string();
             assert!(diagnostic.contains("cannot enforce compilation budget"));
-            assert!(diagnostic.contains("private writable .horizon-cache/wasm"));
+            assert!(diagnostic.contains("private writable .cache/wasm"));
         }
         if let Some(marker) = marker {
             assert!(cache.root.parent().unwrap().join(marker).exists());

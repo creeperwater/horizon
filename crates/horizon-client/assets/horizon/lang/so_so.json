@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Triggers-ka impulse",
   "A tick when you break a block, as in Bedrock.": "Markaad jebiso block, way gariirtaa, sida Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Gariir gaaban markaad kala qaybiso xidhmo, sida Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Triggers-ka Xbox One controller waxay la gariiraan gacmahiisa."
+  "An Xbox One controller's triggers buzz with its handles.": "Triggers-ka Xbox One controller waxay la gariiraan gacmahiisa.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

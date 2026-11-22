@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "იმპულსური ტრიგერები",
   "A tick when you break a block, as in Bedrock.": "როცა ბლოკს ატეხავ, ის ვიბრირებს, როგორც Bedrock-ში.",
   "A short buzz when you split a stack, as in Bedrock.": "მოკლე ვიბრაცია დასტის გაყოფისას, როგორც Bedrock-ში.",
-  "An Xbox One controller's triggers buzz with its handles.": "Xbox One კონტროლერის ტრიგერები მის სახელურებთან ერთად ვიბრირებს."
+  "An Xbox One controller's triggers buzz with its handles.": "Xbox One კონტროლერის ტრიგერები მის სახელურებთან ერთად ვიბრირებს.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

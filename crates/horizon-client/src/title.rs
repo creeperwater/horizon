@@ -499,6 +499,11 @@ pub struct Title {
     request_folder: Option<String>,
     /// A Realm's checked address, once the Realms screen's join came back.
     connect_request: Option<String>,
+    /// The LittleSkin login in progress (hfutmcpc fork): the browser is open and
+    /// the worker waits for the loopback callback.
+    littleskin: Option<crate::littleskin::Login>,
+    /// The last LittleSkin login failed: the button says so until clicked again.
+    littleskin_failed: bool,
     /// EditWorldScreen's and WorldOpenFlows' `SystemToast` and its slide.
     toast: Option<crate::toasts::SystemToast>,
     pending_toast: Option<WorldToast>,
@@ -880,6 +885,8 @@ impl Title {
     /// `splashes` is the pool `crate::splashes::pool` built for the current resources.
     pub fn new(saves: PathBuf, resources: &Path, splashes: &str) -> Self {
         use chrono::Datelike;
+        // hfutmcpc fork: sign the saved LittleSkin account in on a worker thread.
+        crate::littleskin::restore();
         let today = chrono::Local::now();
         // `SplashManager.RANDOM`: `RandomSource.create()`. `getSplash` rolls for
         // the player's name first, then picks the splash with `nextInt(size)`.
@@ -927,6 +934,8 @@ impl Title {
             open_request: None,
             request_folder: None,
             connect_request: None,
+            littleskin: None,
+            littleskin_failed: false,
             toast: None,
             pending_toast: None,
             icons: RefCell::new(std::collections::HashMap::new()),
@@ -1457,6 +1466,31 @@ impl Title {
             lan: false,
             realm: true,
         })
+    }
+    /// The LittleSkin login worker's answer (hfutmcpc fork): the account button
+    /// becomes the player's name, or says the login failed until clicked again.
+    fn poll_littleskin(&mut self) {
+        let Some(login) = &self.littleskin else {
+            return;
+        };
+        let event = match login.rx.try_recv() {
+            Ok(event) => event,
+            Err(mpsc::TryRecvError::Empty) => return,
+            Err(mpsc::TryRecvError::Disconnected) => {
+                crate::littleskin::Event::Failed("the login worker stopped".into())
+            }
+        };
+        self.littleskin = None;
+        match event {
+            crate::littleskin::Event::Done(name) => {
+                log::info!("LittleSkin: signed in as {name}");
+                self.littleskin_failed = false;
+            }
+            crate::littleskin::Event::Failed(why) => {
+                log::warn!("LittleSkin login: {why}");
+                self.littleskin_failed = true;
+            }
+        }
     }
     pub fn take_open_request(&mut self) -> Option<String> {
         self.open_request.take()
@@ -2505,10 +2539,29 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
                 Action::None
             }
             (Mode::Main, Some(8)) => {
-                // The upload screen lists the game's own worlds (`saves`).
-                self.mode =
-                    Mode::Realms(crate::realms::Screen::from_title(Some(self.saves.clone())));
-                Action::None
+                // hfutmcpc fork: the LittleSkin account button. Signed in: open
+                // the player's LittleSkin page. Otherwise start the browser login.
+                if crate::auth::current().is_some() {
+                    match crate::littleskin::profile_url() {
+                        Some(url) => Action::OpenUri(url),
+                        None => Action::None,
+                    }
+                } else if self.littleskin.is_some() {
+                    Action::None
+                } else {
+                    self.littleskin_failed = false;
+                    match crate::littleskin::start_login() {
+                        Ok((url, login)) => {
+                            self.littleskin = Some(login);
+                            Action::OpenUri(url)
+                        }
+                        Err(why) => {
+                            log::warn!("LittleSkin: {why}");
+                            self.littleskin_failed = true;
+                            Action::None
+                        }
+                    }
+                }
             }
             (Mode::Realms(screen), hit) => {
                 let outcome = screen.click(hit, x, y, (w, h));
@@ -4176,60 +4229,8 @@ mod classic_tests {
         );
     }
 
-    #[test]
-    fn classic_main_menu_icons_route_mods_language_and_accessibility() {
-        crate::net::JOINS_FRIENDS_IN_TEST.set(true);
-        let mut title = Title::new(
-            PathBuf::new(),
-            Path::new("/nonexistent/horizon-test-resources"),
-            "",
-        );
-        for (w, h) in [(960.0, 523.0), (480.0, 320.0), (427.0, 240.0)] {
-            let buttons = title.buttons(w, h);
-            let cx = (w / 2.0).floor();
-            let y = (h / 4.0).floor() + 48.0;
-            for (id, x, enabled, icon) in [
-                (9, cx - 46.0, true, "icon/mods"),
-                (5, cx - 22.0, true, "friends/friends"),
-                (6, cx + 2.0, true, "icon/language"),
-                (7, cx + 26.0, true, "icon/accessibility"),
-            ] {
-                let b = buttons.iter().find(|b| b.id == id).unwrap();
-                assert_eq!(
-                    (b.x, b.y, b.w, b.enabled, b.icon),
-                    (x, y + 72.0, 20.0, enabled, Some((icon, 15.0)))
-                );
-                assert_eq!(
-                    title.click(x + 10.0, y + 82.0, (w, h)),
-                    match id {
-                        9 => (Action::Mods, true),
-                        6 => (Action::Language, true),
-                        7 => (Action::Accessibility, true),
-                        _ => (Action::None, true),
-                    }
-                );
-                if id == 5 {
-                    assert!(matches!(
-                        title.mode,
-                        Mode::Multiplayer(crate::multiplayer::Screen::Friend { .. })
-                    ));
-                    title.mode = Mode::Main;
-                }
-            }
-            for id in [2, 3] {
-                assert_eq!(buttons.iter().find(|b| b.id == id).unwrap().y, y + 96.0);
-            }
-            // The four-pixel gaps around icons must not activate a button.
-            assert_eq!(
-                title.click(cx + 24.0, y + 82.0, (w, h)),
-                (Action::None, false)
-            );
-            assert_eq!(
-                title.click(cx + 36.0, y + 92.0, (w, h)),
-                (Action::None, false)
-            );
-        }
-    }
+    // hfutmcpc fork: the title's CommonButtons icon row is removed, so its
+    // routing test went with it.
 
     #[test]
     fn splash_selection_filters_the_forbidden_hash_and_has_no_fallback() {
@@ -4265,7 +4266,7 @@ mod classic_tests {
     }
 
     #[test]
-    fn classic_logo_and_icon_geometry_matches_minecraft() {
+    fn classic_logo_geometry_matches_minecraft() {
         let root = Path::new("/nonexistent/horizon-test-resources");
         let mut atlas = HudAtlas::build(
             &horizon_assets::resource_source::ResourceSource::directory(root.to_path_buf()),
@@ -4284,25 +4285,6 @@ mod classic_tests {
             "gui/title/edition".into(),
             crate::hud::Rect { w: 128, h: 16, ..r },
         );
-        for (i, icon) in [
-            "icon/mods",
-            "friends/friends",
-            "icon/language",
-            "icon/accessibility",
-        ]
-        .into_iter()
-        .enumerate()
-        {
-            atlas.sprites.insert(
-                format!("gui/sprites/{icon}"),
-                crate::hud::Rect {
-                    u0: 0.25 + i as f32 * 0.125,
-                    w: 15,
-                    h: 15,
-                    ..r
-                },
-            );
-        }
         let mut title = Title::new(PathBuf::new(), root, "");
         title.splash = Some("Visible splash!".into());
         let mut batch = HudBatch::scratch([1920, 1080]);
@@ -4314,20 +4296,6 @@ mod classic_tests {
         assert_eq!(batch.vertices[6].pos, [cx - 64.0, 67.0]);
         assert_eq!(batch.vertices[8].pos, [cx + 64.0, 81.0]);
         assert_eq!(batch.vertices[8].uv, [1.0, 14.0 / 16.0]);
-        for i in 0..4 {
-            let quad = batch
-                .vertices
-                .as_chunks::<6>()
-                .0
-                .iter()
-                .find(|quad| quad[0].uv == [0.25 + i as f32 * 0.125, 0.0])
-                .unwrap();
-            let x = cx - 46.0 + i as f32 * 24.0 + 3.0;
-            let y = (batch.height / 4.0).floor() + 48.0 + 72.0 + 3.0;
-            assert_eq!(quad[0].pos, [x, y]);
-            assert_eq!(quad[2].pos, [x + 15.0, y + 15.0]);
-            assert!(quad.iter().all(|v| v.color == u32::MAX));
-        }
         assert!(
             batch.vertices[12..]
                 .iter()

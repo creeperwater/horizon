@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Impulzus ravaszok",
   "A tick when you break a block, as in Bedrock.": "Amikor blokkot törsz, az rezeg, mint a Bedrockban.",
   "A short buzz when you split a stack, as in Bedrock.": "Rövid rezgés, amikor szétválasztasz egy köteget, mint a Bedrockban.",
-  "An Xbox One controller's triggers buzz with its handles.": "Az Xbox One vezérlő ravaszai a markolataival együtt rezegnek."
+  "An Xbox One controller's triggers buzz with its handles.": "Az Xbox One vezérlő ravaszai a markolataival együtt rezegnek.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

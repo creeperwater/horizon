@@ -172,6 +172,10 @@ pub mod icons {
 /// `docs/media/brand/icon.svg` by `cargo run -p xtask -- icons`.
 pub const ICON_PNG: &[u8] = include_bytes!("../icons/horizon-64.png");
 
+/// The HFUT boot wordmark (white on transparent PNG), embedded like the icons
+/// (hfutmcpc fork). Drawn centred on the boot screen instead of a text wordmark.
+pub const BOOT_LOGO_PNG: &[u8] = include_bytes!("../boot/hfut-boot.png");
+
 /// How a type step sizes on the web.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Web {

@@ -32,7 +32,7 @@ fn command(input: &Path, key: &str) -> Command {
 #[ignore = "daily"]
 fn actual_child_timeout_then_same_module_succeeds_and_is_cached() {
     let dir = tempfile::tempdir().unwrap();
-    let mut cache = ModuleCache::new(dir.path().join(".horizon-cache/wasm"));
+    let mut cache = ModuleCache::new(dir.path().join(".cache/wasm"));
     let engine = crate::runtime::engine().unwrap();
     let bytes =
         wat::parse_str("(module (func (export \"answer\") (result i32) i32.const 42))").unwrap();
@@ -89,7 +89,7 @@ fn unavailable_or_untrusted_cache_refuses_applied_unix_budget() {
     use std::{fs, os::unix::fs::PermissionsExt};
     for untrusted in [false, true] {
         let dir = tempfile::tempdir().unwrap();
-        let root = dir.path().join(".horizon-cache/wasm");
+        let root = dir.path().join(".cache/wasm");
         fs::create_dir_all(root.parent().unwrap()).unwrap();
         if untrusted {
             fs::create_dir(&root).unwrap();

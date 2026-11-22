@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Импульсийн триггер",
   "A tick when you break a block, as in Bedrock.": "Блок хагалахад Bedrock шиг чичирнэ.",
   "A short buzz when you split a stack, as in Bedrock.": "Багц хуваах үед Bedrock шиг богино чичирнэ.",
-  "An Xbox One controller's triggers buzz with its handles.": "Xbox One контроллерийн триггер нь бариултайгаа хамт чичирнэ."
+  "An Xbox One controller's triggers buzz with its handles.": "Xbox One контроллерийн триггер нь бариултайгаа хамт чичирнэ.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

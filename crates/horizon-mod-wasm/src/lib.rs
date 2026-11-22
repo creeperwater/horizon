@@ -172,7 +172,7 @@ impl std::fmt::Display for Refusal {
                 why,
             } => write!(
                 f,
-                "{member}: cannot enforce compilation budget {budget}: {why}; restore a private writable .horizon-cache/wasm directory and a working compiler executable"
+                "{member}: cannot enforce compilation budget {budget}: {why}; restore a private writable .cache/wasm directory and a working compiler executable"
             ),
             Self::Layout { .. } => write!(
                 f,

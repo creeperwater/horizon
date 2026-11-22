@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Impulsaj ellasiloj",
   "A tick when you break a block, as in Bedrock.": "Kiam vi rompas blokon, ĝi vibradas, kiel en Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Mallonga vibrado kiam vi dividas stakon, kiel en Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "La ellasiloj de Xbox One-regilo vibradas kune kun ĝiaj teniloj."
+  "An Xbox One controller's triggers buzz with its handles.": "La ellasiloj de Xbox One-regilo vibradas kune kun ĝiaj teniloj.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

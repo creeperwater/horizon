@@ -751,7 +751,7 @@ const BOOT_LOG: u32 = color::hex(0x9BA1A6, 255);
 /// The boot screen while the menu is not ready yet: the wordmark centred on
 /// pure black and the console's last lines at the bottom right, as the
 /// terminal prints them.
-pub fn draw_boot(atlas: &HudAtlas, batch: &mut HudBatch, logs: &[String]) {
+pub fn draw_boot(atlas: &HudAtlas, batch: &mut HudBatch, _logs: &[String]) {
     // Pure black under everything: the frame's panorama (the title artwork
     // once the bundle is in) must not leak through.
     batch.fill(
@@ -762,27 +762,26 @@ pub fn draw_boot(atlas: &HudAtlas, batch: &mut HudBatch, logs: &[String]) {
         batch.height,
         color::hex(0x000000, 255),
     );
-    wordmark(atlas, batch);
-    draw_boot_log(atlas, batch, logs);
+    boot_logo(atlas, batch);
 }
 
-/// The wordmark with its tagline, centred.
-fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
-    let mut ui = Ui::new(atlas, batch, (0.0, 0.0));
-    let size = (ui.w / 16.0).clamp(display(), 96.0);
-    let small = (size * 0.25).clamp(micro(), 18.0);
-    let block = size * 1.45 + small * 0.6 + small * 1.5;
-    let top = (ui.h - block) / 2.0;
-    ui.text_centered(Face::SemiBold, size, ui.w / 2.0, top, BOOT_TEXT, "Horizon");
-    ui.text_centered(
-        Face::Mono,
-        small,
-        ui.w / 2.0,
-        top + size * 1.45 + small * 0.6,
-        BOOT_LOG,
-        "Rust based minecraft client",
+/// The embedded HFUT wordmark, centred and scaled to fit the window at any
+/// size (hfutmcpc fork: an image instead of the text wordmark and tagline).
+fn boot_logo(atlas: &HudAtlas, batch: &mut HudBatch) {
+    let Some(r) = atlas.sprites.get("horizon/boot-logo") else {
+        return;
+    };
+    let scale = (batch.width * 0.8 / r.w as f32).min(batch.height * 0.5 / r.h as f32);
+    let w = r.w as f32 * scale;
+    let h = r.h as f32 * scale;
+    batch.rect_uv(
+        (batch.width - w) / 2.0,
+        (batch.height - h) / 2.0,
+        w,
+        h,
+        *r,
+        BOOT_TEXT,
     );
-    ui.finish();
 }
 
 /// The console's last lines at the bottom left, over any loading screen: long
@@ -905,7 +904,7 @@ mod tests {
     }
 
     #[test]
-    fn the_boot_screen_centres_the_wordmark_and_left_aligns_the_console() {
+    fn the_boot_screen_centres_the_logo_and_left_aligns_the_console() {
         reset_atlas();
         let atlas = HudAtlas::boot();
         let mut batch = HudBatch::scratch([1280, 720]);
@@ -916,23 +915,17 @@ mod tests {
         assert!(bg.iter().all(|v| v.color == 0xFF00_0000));
         assert!(bg.iter().all(|v| v.pos[0] == 0.0 || v.pos[0] == w));
         assert!(bg.iter().all(|v| v.pos[1] == 0.0 || v.pos[1] == h));
-        assert!(
-            !batch.patches.is_empty(),
-            "the glyphs are queued for the atlas"
-        );
-
-        let mut batch = HudBatch::scratch([1280, 720]);
-        wordmark(&atlas, &mut batch);
-        let (min, max) = batch
-            .vertices
+        // The HFUT logo quad follows the backdrop, centred (hfutmcpc fork).
+        let logo = &batch.vertices[6..12];
+        let (min, max) = logo
             .iter()
             .map(|v| v.pos[0])
             .fold((f32::MAX, f32::MIN), |(a, b), x| (a.min(x), b.max(x)));
         assert!(
-            min < batch.width / 2.0 && max > batch.width / 2.0,
-            "the wordmark straddles the centre"
+            min < w / 2.0 && max > w / 2.0,
+            "the logo straddles the centre"
         );
-        assert!(((min + max) / 2.0 - batch.width / 2.0).abs() < 1.0);
+        assert!(((min + max) / 2.0 - w / 2.0).abs() < 1.0);
 
         let long = "[12:34:56] [Render thread/INFO]: Horizon: resources loaded in 1.0s; 1240 block states, 1500 items, 62 biomes; 8 worker threads".to_owned();
         let mut batch = HudBatch::scratch([1280, 720]);

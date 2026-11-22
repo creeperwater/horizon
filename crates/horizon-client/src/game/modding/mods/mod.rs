@@ -885,7 +885,7 @@ pub(super) fn content_overlay(
         &overrides,
     )
     .map_err(|error| error.to_string())?;
-    let cache = here.join(".horizon-cache");
+    let cache = here.join(".cache");
     // Content admission and the live code-dispatch boundary jointly determine
     // what loaded. Namespaces and raw startup metadata cannot answer this.
     let inventory = sources.enabled_inventory(|id| mods.iter().any(|loaded| loaded.id == id));
@@ -2071,7 +2071,7 @@ mod tests {
     }
 
     /// Runs `test` again in a child process whose working directory is its own
-    /// empty folder: the overlay's `.horizon-cache` lives under the working
+    /// empty folder: the overlay's `.cache` lives under the working
     /// directory, so children sharing one (the temp dir) race on that cache.
     fn run_in_child(test: &str, mode: &str) {
         let cwd = std::env::temp_dir().join(format!(

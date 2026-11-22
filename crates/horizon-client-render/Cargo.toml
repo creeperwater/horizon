@@ -36,6 +36,8 @@ horizon-shader-api = { path = "../horizon-shader-api" }
 horizon-shaders = { path = "../horizon-shaders" }
 horizon-system = { path = "../horizon-system" }
 horizon-threads = { path = "../horizon-threads" }
+# The embedded boot wordmark (hud.rs `HudAtlas::boot`), hfutmcpc fork.
+horizon-theme = { path = "../horizon-theme" }
 horizon-world = { path = "../horizon-world" }
 ab_glyph = "0.2.32"
 base64 = "0.22"

@@ -197,7 +197,7 @@ pub struct Settings {
     pub quit_shortcuts: bool,
     /// On macOS, turn Control-click into a right click.
     pub ctrl_click_emulates_right_click: bool,
-    /// Horizon's own graphics settings (`horizon-graphics.txt`, not options.txt).
+    /// Horizon's own graphics settings (`graphics.txt`, not options.txt).
     pub horizon: crate::graphics::Graphics,
     /// The graphics API the game started with: `Options.preferredGraphicsBackendFromStartup`.
     pub startup_api: crate::graphics::GraphicsApi,

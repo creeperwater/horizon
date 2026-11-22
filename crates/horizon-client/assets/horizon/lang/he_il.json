@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "הדקים אימפולסיביים",
   "A tick when you break a block, as in Bedrock.": "כשאתם שוברים בלוק הוא רוטט, כמו ב-Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "רטט קצר כשמפצלים ערימה, כמו ב-Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "ההדקים של בקר Xbox One רוטטים יחד עם הידיות שלו."
+  "An Xbox One controller's triggers buzz with its handles.": "ההדקים של בקר Xbox One רוטטים יחד עם הידיות שלו.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

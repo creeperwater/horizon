@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Trăgaci cu impuls",
   "A tick when you break a block, as in Bedrock.": "Când spargi un bloc, acesta vibrează, ca în Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "O vibrație scurtă când împarți un teanc, ca în Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Trăgacioarele unui controller Xbox One vibrează împreună cu mânerele sale."
+  "An Xbox One controller's triggers buzz with its handles.": "Trăgacioarele unui controller Xbox One vibrează împreună cu mânerele sale.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Gatilhos de impulso",
   "A tick when you break a block, as in Bedrock.": "Quando você quebra um bloco ele vibra, como no Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Uma vibração curta quando divide uma pilha, como no Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Os gatilhos de um comando Xbox One vibram juntamente com as pegas."
+  "An Xbox One controller's triggers buzz with its handles.": "Os gatilhos de um comando Xbox One vibram juntamente com as pegas.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

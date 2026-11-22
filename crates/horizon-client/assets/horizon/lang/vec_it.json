@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Griléti a inpulso",
   "A tick when you break a block, as in Bedrock.": "Co te rompi un bloco, el vibra, come in Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Na vibrazsion curta co se divide un mùcio, come in Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "I griléti de un controller Xbox One i vibra insieme a le so inprese."
+  "An Xbox One controller's triggers buzz with its handles.": "I griléti de un controller Xbox One i vibra insieme a le so inprese.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

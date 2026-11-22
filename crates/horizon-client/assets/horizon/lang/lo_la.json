@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "ທຣິກເກີອິມພັນ",
   "A tick when you break a block, as in Bedrock.": "ເມື່ອທ່ານທຳລາຍບລັອກ ມັນຈະສັ່ນສະເທືອນ ຄືກັບໃນ Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "ສັ່ນສັ້ນໆເມື່ອແບ່ງກອງ, ຄືກັບໃນ Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "ທຣິກເກີຂອງຄອນໂທຣລເລີ Xbox One ສັ່ນສະເທືອນພ້ອມກັບດ້າມຂອງມັນ."
+  "An Xbox One controller's triggers buzz with its handles.": "ທຣິກເກີຂອງຄອນໂທຣລເລີ Xbox One ສັ່ນສະເທືອນພ້ອມກັບດ້າມຂອງມັນ.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

@@ -375,7 +375,7 @@ mod tests {
                 rect: [140.0, 84.0, 20.0, 20.0],
                 kind: Kind::Button,
             }, // Friends
-            button(164.0, 84.0),  // Realms
+            button(164.0, 84.0),  // Account (LittleSkin login)
         ];
         assert_eq!(tab_order(&targets), vec![2, 3, 4, 0, 1]);
     }

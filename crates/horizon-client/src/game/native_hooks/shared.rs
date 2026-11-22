@@ -3912,7 +3912,7 @@ mod tests {
             let error = root.unwrap_err().to_string();
             assert!(error.contains("be_test:shared"), "{error}");
             assert!(error.contains("be_test:missing"), "{error}");
-            assert!(!std::path::Path::new(".horizon-cache").exists());
+            assert!(!std::path::Path::new(".cache").exists());
             return;
         }
         if let Some(id) = unknown {

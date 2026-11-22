@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Impuls triggerlari",
   "A tick when you break a block, as in Bedrock.": "Blokni sindirganingizda u Bedrockdagidek tebranadi.",
   "A short buzz when you split a stack, as in Bedrock.": "To‘plamni bo‘lganda qisqa tebranadi, Bedrockdagidek.",
-  "An Xbox One controller's triggers buzz with its handles.": "Xbox One kontrollerining triggerlari tutqichlari bilan birga tebranadi."
+  "An Xbox One controller's triggers buzz with its handles.": "Xbox One kontrollerining triggerlari tutqichlari bilan birga tebranadi.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

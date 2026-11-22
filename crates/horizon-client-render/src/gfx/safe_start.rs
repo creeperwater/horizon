@@ -1,5 +1,5 @@
 //! What a start that lost its graphics device leaves for the next one (#19206). The window's
-//! device loss writes [`MARKER`] beside `horizon-graphics.txt` (`Game::recover_device`); a
+//! device loss writes [`MARKER`] beside `graphics.txt` (`Game::recover_device`); a
 //! recovery that keeps presenting frames for [`HEALTHY_AFTER_RECOVERY`], or a clean exit, removes
 //! it again. The next window client's start ([`take`]) turns a loss with HDR output on into a hold
 //! kept in that file (`Graphics::safe_start`, key `safeStart`): HDR output stays off on that

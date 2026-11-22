@@ -4,5 +4,5 @@
 mod windows_exe;
 
 fn main() {
-    windows_exe::resources("horizon-client");
+    windows_exe::resources("minecraft");
 }

@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Pencetus impuls",
   "A tick when you break a block, as in Bedrock.": "Apabila anda memecahkan blok, ia bergetar, seperti dalam Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Getaran pendek apabila anda membahagi tindanan, seperti dalam Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Pencetus pengawal Xbox One bergetar bersama pemegangnya."
+  "An Xbox One controller's triggers buzz with its handles.": "Pencetus pengawal Xbox One bergetar bersama pemegangnya.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

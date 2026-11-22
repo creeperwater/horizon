@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "أزرار الزناد النبضية",
   "A tick when you break a block, as in Bedrock.": "عند كسر كتلة فإنها تهتز، كما في Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "اهتزاز قصير عند تقسيم كومة، كما في Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "أزرار الزناد في وحدة تحكم Xbox One تهتز مع مقابضها."
+  "An Xbox One controller's triggers buzz with its handles.": "أزرار الزناد في وحدة تحكم Xbox One تهتز مع مقابضها.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

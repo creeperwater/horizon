@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "אימפּולס טריגערס",
   "A tick when you break a block, as in Bedrock.": "ווען דו ברעכסט אַ בלאָק, עס וויברירט, ווי אין Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "אַ קורצע וויבראַציע ווען מען צעטיילט אַ שטאָס, ווי אין Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "די טריגערס פֿון אַן Xbox One קאָנטראָלער וויברירן צוזאַמען מיט זײַנע האַנטגרעפֿן."
+  "An Xbox One controller's triggers buzz with its handles.": "די טריגערס פֿון אַן Xbox One קאָנטראָלער וויברירן צוזאַמען מיט זײַנע האַנטגרעפֿן.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

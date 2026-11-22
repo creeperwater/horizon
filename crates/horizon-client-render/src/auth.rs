@@ -123,14 +123,19 @@ impl AuthSession {
     }
 }
 
-static CURRENT: OnceLock<Arc<AuthSession>> = OnceLock::new();
+static CURRENT: Mutex<Option<Arc<AuthSession>>> = Mutex::new(None);
 
-/// The account this game was started with (set once at start).
+/// The account this game runs as. The launcher hands one over at startup; the
+/// in-game LittleSkin login (hfutmcpc fork) installs or replaces it later.
 pub fn set_current(session: AuthSession) {
-    let _ = CURRENT.set(Arc::new(session));
+    *CURRENT.lock().unwrap_or_else(|e| e.into_inner()) = Some(Arc::new(session));
+}
+/// Forget the session: a restore that failed leaves the title's login button.
+pub fn clear_current() {
+    *CURRENT.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 pub fn current() -> Option<Arc<AuthSession>> {
-    CURRENT.get().cloned()
+    CURRENT.lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
 
 /// Why joining a server through the session service failed, like the
@@ -198,9 +203,37 @@ pub(crate) fn agent() -> ureq::Agent {
         .build()
 }
 
-/// Whether `HORIZON_API_DISCOVERY` names another services environment.
+/// A discovery document shipped with the game (hfutmcpc fork): `discovery.json`
+/// beside the executable or in the game folder points the session services at
+/// another environment (LittleSkin) without any environment variable. Read once.
+fn local_discovery() -> Option<Arc<serde_json::Value>> {
+    static LOCAL: OnceLock<Option<Arc<serde_json::Value>>> = OnceLock::new();
+    LOCAL
+        .get_or_init(|| {
+            let mut dirs = Vec::new();
+            if let Ok(exe) = std::env::current_exe()
+                && let Some(dir) = exe.parent()
+            {
+                dirs.push(dir.to_path_buf());
+            }
+            if let Ok(dir) = std::env::current_dir() {
+                dirs.push(dir);
+            }
+            dirs.iter()
+                .map(|dir| dir.join("discovery.json"))
+                .find_map(|path| {
+                    let text = std::fs::read_to_string(path).ok()?;
+                    let doc: serde_json::Value = serde_json::from_str(&text).ok()?;
+                    doc.pointer("/discovery").is_some().then(|| Arc::new(doc))
+                })
+        })
+        .clone()
+}
+
+/// Whether another services environment is configured: `HORIZON_API_DISCOVERY`
+/// or a `discovery.json` shipped with the game.
 pub fn discovery_overridden() -> bool {
-    discovery_url() != DEFAULT_DISCOVERY
+    discovery_url() != DEFAULT_DISCOVERY || local_discovery().is_some()
 }
 
 /// The discovery document, fetched once per game (a failure is retried next time).
@@ -208,6 +241,10 @@ pub(crate) fn discovery() -> Result<Arc<serde_json::Value>, JoinError> {
     static CACHE: Mutex<Option<Arc<serde_json::Value>>> = Mutex::new(None);
     if let Some(d) = CACHE.lock().unwrap().clone() {
         return Ok(d);
+    }
+    if let Some(local) = local_discovery() {
+        *CACHE.lock().unwrap() = Some(local.clone());
+        return Ok(local);
     }
     let doc: serde_json::Value = agent()
         .get(&discovery_url())

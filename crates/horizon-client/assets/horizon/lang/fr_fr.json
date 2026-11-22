@@ -1051,5 +1051,8 @@
   "horizon.options.impulse_triggers": "Gâchettes à impulsion",
   "A tick when you break a block, as in Bedrock.": "Quand vous cassez un bloc, il vibre, comme dans Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Une courte vibration quand vous partagez un tas, comme dans Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Les gâchettes d'une manette Xbox One vibrent avec ses poignées."
+  "An Xbox One controller's triggers buzz with its handles.": "Les gâchettes d'une manette Xbox One vibrent avec ses poignées.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Sclopuli impulsus",
   "A tick when you break a block, as in Bedrock.": "Cum globum frangis, vibrat, sicut in Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Acervo diviso breviter vibrat, ut in Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Sclopuli moderatoris Xbox One cum manubriis eius vibrant."
+  "An Xbox One controller's triggers buzz with its handles.": "Sclopuli moderatoris Xbox One cum manubriis eius vibrant.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

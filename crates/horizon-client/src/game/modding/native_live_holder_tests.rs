@@ -296,7 +296,7 @@ impl BlockEntityPart for BothPaths {
 #[test]
 #[ignore = "daily"]
 fn a_declared_type_ticks_once_whichever_path_named_it() {
-    // The overlay's `.horizon-cache` lives under the working directory and
+    // The overlay's `.cache` lives under the working directory and
     // `native_declared()` caches the first fire per process, so tests sharing
     // one process poison each other's mod content (`mods::tests::run_in_child`).
     if super::native_entity_refs::tests::run_fresh_cases(

@@ -1,0 +1,26 @@
+{
+  "discovery": {
+    "session": {
+      "endpoints": {
+        "join": {
+          "uri": "https://littleskin.cn/api/yggdrasil/sessionserver/session/minecraft/join"
+        },
+        "verify": {
+          "uri": "https://littleskin.cn/api/yggdrasil/sessionserver/session/minecraft/hasJoined"
+        },
+        "getProfileById": {
+          "uri": "https://littleskin.cn/api/yggdrasil/sessionserver/session/minecraft/profile/{profileId}"
+        }
+      }
+    },
+    "profiles": {
+      "endpoints": {
+        "getTexture": {
+          "validUris": [
+            "https://littleskin.cn/texture/{textureId}"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -104,7 +104,7 @@ impl Loading {
             .map(f64::from);
         self.fullscreen = horizon_client::window::FullscreenState::new(fullscreen);
         let attributes =
-            horizon_client::window::with_icon(Window::default_attributes().with_title("Horizon"));
+            horizon_client::window::with_icon(Window::default_attributes().with_title("Minecraft"));
         // Wayland names the window by its app id, which the horizon.desktop entry matches.
         #[cfg(target_os = "linux")]
         let attributes = winit::platform::wayland::WindowAttributesExtWayland::with_name(
@@ -145,11 +145,13 @@ impl Loading {
                 let repaint_stop = stop.clone();
                 std::thread::spawn(move || {
                     while !repaint_stop.load(std::sync::atomic::Ordering::Relaxed) {
+                        // hfutmcpc fork: no on-screen boot log; the run.exe
+                        // console and the log file still carry every line.
                         horizon_threads::boot_paint::paint(
                             hwnd,
                             fonts.semibold,
                             fonts.mono,
-                            &horizon_client::logging::recent_lines(),
+                            &[],
                         );
                         std::thread::sleep(std::time::Duration::from_millis(300));
                     }

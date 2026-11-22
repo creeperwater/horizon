@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Truicirí spreagtha",
   "A tick when you break a block, as in Bedrock.": "Nuair a bhriseann tú bloc, crithíonn sé, mar atá i Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Creathadh gearr nuair a roinneann tú stac, mar atá in Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Crithíonn truicirí rialtán Xbox One leo siúd lena lámha."
+  "An Xbox One controller's triggers buzz with its handles.": "Crithíonn truicirí rialtán Xbox One leo siúd lena lámha.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

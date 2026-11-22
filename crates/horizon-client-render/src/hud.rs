@@ -1083,6 +1083,16 @@ impl HudAtlas {
             let at = ((text_rows + row) * width * 4) as usize;
             pixels[at..at + 16].fill(255);
         }
+        // hfutmcpc fork: the embedded HFUT wordmark as a boot sprite, in the
+        // rows below the font's area.
+        let (lw, lh, logo) = decode_bytes(horizon_theme::BOOT_LOGO_PNG).expect("boot logo");
+        let logo_top = height - lh;
+        let logo_left = (width - lw) / 2;
+        for row in 0..lh {
+            let src = &logo[(row * lw * 4) as usize..((row + 1) * lw * 4) as usize];
+            let dst = (((logo_top + row) * width + logo_left) * 4) as usize;
+            pixels[dst..dst + (lw * 4) as usize].copy_from_slice(src);
+        }
         let rect = |u0: u32, v0: u32, u1: u32, v1: u32, w: u32, h: u32| Rect {
             u0: u0 as f32 / width as f32,
             v0: v0 as f32 / height as f32,
@@ -1100,6 +1110,10 @@ impl HudAtlas {
             "horizon/ui-text".into(),
             rect(0, 0, width, text_rows, width, text_rows),
         );
+        sprites.insert(
+            "horizon/boot-logo".into(),
+            rect(logo_left, logo_top, logo_left + lw, height, lw, lh),
+        );
         let white = sprites["horizon/white"];
         Self {
             pictures: Default::default(),
@@ -1109,7 +1123,7 @@ impl HudAtlas {
                 &sprites,
                 &pixels,
                 (width, height),
-                (glyph_top, height - glyph_top),
+                (glyph_top, logo_top - glyph_top),
                 white,
             ),
             material_maps: Default::default(),

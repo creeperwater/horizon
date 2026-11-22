@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Pemicu impuls",
   "A tick when you break a block, as in Bedrock.": "Saat kamu memecahkan blok, blok itu bergetar, seperti di Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Getaran singkat saat membagi tumpukan, seperti di Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Pemicu pengontrol Xbox One bergetar bersama gagangnya."
+  "An Xbox One controller's triggers buzz with its handles.": "Pemicu pengontrol Xbox One bergetar bersama gagangnya.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

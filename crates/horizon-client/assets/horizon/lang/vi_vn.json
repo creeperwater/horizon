@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Cò bấm xung",
   "A tick when you break a block, as in Bedrock.": "Khi bạn phá một khối, nó rung, như trong Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Rung ngắn khi bạn tách một chồng vật phẩm, như trong Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Cò bấm của tay cầm Xbox One rung cùng với tay nắm."
+  "An Xbox One controller's triggers buzz with its handles.": "Cò bấm của tay cầm Xbox One rung cùng với tay nắm.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

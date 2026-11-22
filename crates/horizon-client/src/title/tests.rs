@@ -87,81 +87,14 @@ impl Fixture {
 }
 include!("preset_tests.rs");
 
-/// Join a Friend needs a resolver; these tests stand one in (`net::JOINS_FRIENDS_IN_TEST`).
-fn with_resolver() -> Fixture {
-    crate::net::JOINS_FRIENDS_IN_TEST.set(true);
-    Fixture::new()
-}
-
-#[test]
-fn without_a_resolver_the_friends_icon_is_inactive_and_opens_nothing() {
-    crate::net::JOINS_FRIENDS_IN_TEST.set(false);
-    let mut f = Fixture::new();
-    let icons: Vec<_> = f
-        .title
-        .buttons(480.0, 262.0)
-        .into_iter()
-        .filter(|b| b.icon.is_some())
-        .map(|b| (b.label.clone(), b.enabled, b.x))
-        .collect();
-    // Same place and look as with one, only greyed; Language and Accessibility stay active.
-    let friends = icons.iter().find(|(label, ..)| label == "Friends").unwrap();
-    assert!(!friends.1);
-    assert!(
-        icons
-            .iter()
-            .filter(|(label, ..)| label != "Friends")
-            .all(|(_, on, _)| *on)
-    );
-    assert_eq!(f.click("Friends"), Action::None);
-    assert!(matches!(f.title.mode, Mode::Main));
-    crate::net::JOINS_FRIENDS_IN_TEST.set(true);
-    let with: Vec<_> = f
-        .title
-        .buttons(480.0, 262.0)
-        .into_iter()
-        .filter(|b| b.icon.is_some())
-        .map(|b| (b.label.clone(), b.x, b.y))
-        .collect();
-    assert_eq!(
-        with.iter()
-            .map(|(l, x, _)| (l.clone(), *x))
-            .collect::<Vec<_>>(),
-        icons
-            .iter()
-            .map(|(l, _, x)| (l.clone(), *x))
-            .collect::<Vec<_>>()
-    );
-    crate::net::JOINS_FRIENDS_IN_TEST.set(false);
-}
+// hfutmcpc fork: the title's CommonButtons icon row (Mods, Friends, Language,
+// Accessibility) is removed — every entry lives in Options — so the friends
+// icon tests went with it. The Friend screen itself is still reachable from
+// the server list, covered below.
 
 mod multiplayer_parent_navigation {
     use super::*;
     use crate::multiplayer::{Outcome, Screen};
-
-    #[test]
-    fn friend_cancel_returns_to_title() {
-        let mut f = with_resolver();
-        f.click("Friends");
-        assert!(matches!(
-            f.title.mode,
-            Mode::Multiplayer(Screen::Friend { .. })
-        ));
-        assert_eq!(f.click("Cancel"), Action::None);
-        assert!(matches!(f.title.mode, Mode::Main));
-    }
-
-    #[test]
-    fn friend_escape_returns_to_title() {
-        let mut f = with_resolver();
-        f.click("Friends");
-        assert!(matches!(
-            f.title.mode,
-            Mode::Multiplayer(Screen::Friend { .. })
-        ));
-        f.title.escape();
-        assert!(matches!(f.title.mode, Mode::Main));
-    }
 
     #[test]
     fn friend_from_server_list_cancel_and_escape_return_to_list() {
@@ -866,12 +799,12 @@ fn classic_navigation_buttons_sound_even_without_a_game_action() {
         f.title.click(0.0, 0.0, (480.0, 262.0)),
         (Action::None, false)
     );
-    assert_eq!(f.click_with_sound("Minecraft Realms"), (Action::None, true));
-    // The Realms screen's Back, as the loaded language names it.
-    assert_eq!(
-        f.click_with_sound(&crate::lang::get("gui.back")),
-        (Action::None, true)
-    );
+    // hfutmcpc fork: the Realms slot is the LittleSkin account button. Without
+    // a littleskin.json the login cannot start: the button says so, and the
+    // title stays on the main page.
+    assert_eq!(f.click_with_sound("Login"), (Action::None, true));
+    assert!(f.title.littleskin_failed);
+    assert!(matches!(f.title.mode, Mode::Main));
     assert_eq!(f.click_with_sound("Singleplayer"), (Action::None, true));
     assert_eq!(
         f.click_with_sound("Play Selected World"),
@@ -1242,51 +1175,8 @@ fn button_middle(title: &Title, id: u8) -> (f32, f32) {
     (b.x + b.w / 2.0, b.y + 10.0)
 }
 
-/// The icon row's buttons carry vanilla's tooltips (`CommonButtons.language`,
-/// `accessibility`, `FriendsButton`), shown while the pointer is on one, beside
-/// it as `MenuTooltipPositioner` puts them (#12067).
-#[test]
-fn icon_buttons_show_their_tooltip_while_hovered() {
-    let f = Fixture::new();
-    let atlas =
-        crate::hud::HudAtlas::build(&horizon_assets::resource_source::ResourceSource::directory(
-            Path::new("/nonexistent/horizon-test-assets").to_path_buf(),
-        ))
-        .unwrap();
-    crate::widgets::set_narrating(true);
-    let mut frame = 12_067_000;
-    let (none, plain) = draw_hovered(&f.title, &atlas, (0.0, 0.0), &mut frame);
-    assert_eq!(none, None);
-    // The icons sit at y 185, 20 high. Over the middle of one (y 195),
-    // MenuTooltipPositioner puts the text 12 right of the pointer and at
-    // 195 + 3 + round(lerp(13 / 20, 17, 5)) = 198 + 9 = 207.
-    for (id, text, top_left) in [
-        (5, "Friends", (240.0, 207.0)),
-        (6, "Change Language", (264.0, 207.0)),
-        (7, "Accessibility Settings", (288.0, 207.0)),
-    ] {
-        let mouse = button_middle(&f.title, id);
-        let (tooltip, drawn) = draw_hovered(&f.title, &atlas, mouse, &mut frame);
-        assert_eq!(tooltip.as_deref(), Some(text), "icon button {id}");
-        // The test atlas has no widget or tooltip sprites, so everything past
-        // the plain frame's vertices is the tooltip's text.
-        assert!(
-            drawn.len() > plain.len(),
-            "icon button {id} drew no tooltip"
-        );
-        let tail = &drawn[plain.len()..];
-        let min_x = tail.iter().map(|v| v.pos[0]).fold(f32::MAX, f32::min);
-        let min_y = tail.iter().map(|v| v.pos[1]).fold(f32::MAX, f32::min);
-        assert_eq!((min_x, min_y), top_left, "icon button {id}");
-    }
-    // A text button without a tooltip shows none.
-    let singleplayer = button_middle(&f.title, 1);
-    assert_eq!(
-        draw_hovered(&f.title, &atlas, singleplayer, &mut frame).0,
-        None
-    );
-    crate::widgets::set_narrating(false);
-}
+// hfutmcpc fork: the title's CommonButtons icon row (Mods, Friends, Language,
+// Accessibility) is removed, so its tooltip test went with it.
 
 /// `AccessibilityOnboardingScreen.init` builds its Accessibility Settings...
 /// and Language... buttons with the same `CommonButtons`, tooltips and all.

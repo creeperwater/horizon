@@ -9,7 +9,7 @@ use horizon_client::motion::PlayerMotion;
 fn player_game(resources: &mut Option<std::sync::Arc<crate::game::Resources>>) -> Game<'_> {
     let mut game = server_game(resources);
     game.player = Some(PlayerMotion::new(game.motion, Vec3::new(0.5, 64.0, 0.5)).unwrap());
-    // A fixed name: no generated horizon-player.txt in the working directory.
+    // A fixed name: no generated player.txt in the working directory.
     game.options.player_name = Some("PotionContents".into());
     game.build_registries();
     game.set_allow_commands(true);

@@ -5,11 +5,11 @@
 //! rarely share one. Horizon used plain `Player` for everyone, which is also
 //! the LAN host's own profile: every guest got the host's offline UUID and was
 //! refused with "You logged in from another location". The generated name is
-//! kept in `horizon-player.txt` next to `options.txt` so the same player gets
+//! kept in `player.txt` next to `options.txt` so the same player gets
 //! the same offline UUID (and inventory on a friend's world) every time.
 use std::{fs, path::Path};
 
-pub const FILE: &str = "horizon-player.txt";
+pub const FILE: &str = "player.txt";
 const KEY: &str = "name:";
 
 /// StringUtil.isValidPlayerName, plus not empty (the login screen sends at least one character).

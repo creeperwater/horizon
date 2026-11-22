@@ -1,4 +1,20 @@
 use super::*;
+
+/// The account button's label (hfutmcpc fork): the signed-in player's name, the
+/// pending browser authorization, the last failure, or the login prompt.
+fn account_button_label(waiting: bool, failed: bool) -> String {
+    if let Some(session) = crate::auth::current() {
+        return session.name.clone();
+    }
+    if waiting {
+        lang::get_or("horizon.littleskin.waiting", "Waiting for authorization...")
+    } else if failed {
+        lang::get_or("horizon.littleskin.failed", "Login failed, click to retry")
+    } else {
+        lang::get_or("horizon.littleskin.login", "Login")
+    }
+}
+
 impl Title {
     pub(super) fn buttons(&self, w: f32, h: f32) -> Vec<Button> {
         // The game rules draw and press their own.
@@ -21,7 +37,10 @@ impl Title {
             Mode::Main => {
                 let cx = (w / 2.0).floor();
                 let y = (h / 4.0).floor() + 48.0;
-                let mut buttons = vec![
+                // hfutmcpc fork: vanilla's CommonButtons icon row (Mods, Friends,
+                // Language, Accessibility) is removed — every entry lives in
+                // Options, and the friends tunnel is not part of this build.
+                let buttons = vec![
                     b(
                         cx - 100.0,
                         y,
@@ -42,15 +61,16 @@ impl Title {
                         cx - 100.0,
                         y + 48.0,
                         200.0,
-                        &lang::get_or("menu.online", "Minecraft Realms"),
-                        // TitleScreen.createNormalMenuOptions: Realms is off when
-                        // multiplayer is.
-                        self.allows_multiplayer,
+                        // hfutmcpc fork: vanilla's Minecraft Realms button is the
+                        // LittleSkin account button — login, the pending browser
+                        // authorization, or the signed-in player's name.
+                        &account_button_label(self.littleskin.is_some(), self.littleskin_failed),
+                        true,
                         8,
                     ),
                     b(
                         cx - 100.0,
-                        y + 96.0,
+                        y + 72.0,
                         98.0,
                         &lang::get_or("menu.options", "Options..."),
                         true,
@@ -59,7 +79,7 @@ impl Title {
                     .does(crate::widgets::Action::Options),
                     b(
                         cx + 2.0,
-                        y + 96.0,
+                        y + 72.0,
                         98.0,
                         &lang::get_or("menu.quit", "Quit Game"),
                         true,
@@ -67,33 +87,6 @@ impl Title {
                     )
                     .does(crate::widgets::Action::Exit),
                 ];
-                // CommonButtons' icon buttons; Horizon's Join a Friend (an
-                // invite code) sits behind vanilla's Friends button.
-                for (i, (key, plain, id, icon)) in [
-                    ("horizon.mods.screen.title", "Mods", 9, "icon/mods"),
-                    ("gui.friends.open", "Friends", 5, "friends/friends"),
-                    ("options.language", "Language...", 6, "icon/language"),
-                    (
-                        "options.accessibility",
-                        "Accessibility Settings...",
-                        7,
-                        "icon/accessibility",
-                    ),
-                ]
-                .into_iter()
-                .enumerate()
-                {
-                    let mut button = b(
-                        cx - 46.0 + i as f32 * 24.0,
-                        y + 72.0,
-                        20.0,
-                        &lang::get_or(key, plain),
-                        id != 5 || crate::net::joins_friends(),
-                        id,
-                    );
-                    button.icon = Some((icon, 15.0));
-                    buttons.push(button);
-                }
                 buttons
             }
             Mode::Select { worlds, selected } => {

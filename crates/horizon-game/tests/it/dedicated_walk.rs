@@ -112,7 +112,7 @@ fn a_dedicated_server_keeps_ticking_while_a_player_walks() {
     )
     .unwrap();
     std::fs::write(game.join("eula.txt"), "eula=true\n").unwrap();
-    let mut command = std::process::Command::new(env!("CARGO_BIN_EXE_horizon-client"));
+    let mut command = std::process::Command::new(env!("CARGO_BIN_EXE_minecraft"));
     command
         .args(["--resources".as_ref(), resources.as_os_str()])
         .args(["--dedicated", "--nogui"])

@@ -19,7 +19,7 @@ workspace = true
 # The binary holds no tests (the library does): `cargo test` builds no empty test harness for it, which linked the
 # whole crate again. It still builds for integration tests (CARGO_BIN_EXE_*) and clippy --all-targets.
 [[bin]]
-name = "horizon-client"
+name = "minecraft"
 path = "src/main.rs"
 test = false
 

@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "इम्पल्स ट्रिगर",
   "A tick when you break a block, as in Bedrock.": "जब आप कोई ब्लॉक तोड़ते हैं तो वह कंपन करता है, जैसे Bedrock में।",
   "A short buzz when you split a stack, as in Bedrock.": "स्टैक बाँटने पर थोड़ा कंपन, जैसे Bedrock में।",
-  "An Xbox One controller's triggers buzz with its handles.": "Xbox One कंट्रोलर के ट्रिगर उसके हैंडल के साथ कंपन करते हैं।"
+  "An Xbox One controller's triggers buzz with its handles.": "Xbox One कंट्रोलर के ट्रिगर उसके हैंडल के साथ कंपन करते हैं।",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

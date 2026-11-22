@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Impulsowe spusty",
   "A tick when you break a block, as in Bedrock.": "Kiej łamiesz blok, wibruje, jak we Bedrocku.",
   "A short buzz when you split a stack, as in Bedrock.": "Krůtko wibracyjo przi dzielůniu stosu, jak we Bedrocku.",
-  "An Xbox One controller's triggers buzz with its handles.": "Spusty kontrolera Xbox One wibrujōm razem z jego uchwytami."
+  "An Xbox One controller's triggers buzz with its handles.": "Spusty kontrolera Xbox One wibrujōm razem z jego uchwytami.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

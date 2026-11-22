@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Triggers tal-impuls",
   "A tick when you break a block, as in Bedrock.": "Meta tkisser blokka, din tivvibra, bħal f'Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "Vibrazzjoni qasira meta tinqasam munita, bħal f'Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "It-triggers ta' controller Xbox One jivvibraw flimkien mal-mankijiet tiegħu."
+  "An Xbox One controller's triggers buzz with its handles.": "It-triggers ta' controller Xbox One jivvibraw flimkien mal-mankijiet tiegħu.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }

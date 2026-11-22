@@ -35,7 +35,7 @@ fn run(args: &[&std::ffi::OsStr], home: &std::path::Path) -> std::process::ExitS
 #[ignore = "daily"]
 fn private_compile_exits_zero_and_writes_one_artifact() {
     let dir = tempfile::tempdir().unwrap();
-    let root = dir.path().join(".horizon-cache/wasm");
+    let root = dir.path().join(".cache/wasm");
     fs::create_dir_all(&root).unwrap();
     let input = root.join(format!(".input-{}-0.tmp", std::process::id()));
     let bytes =
@@ -89,7 +89,7 @@ fn missing_key_exits_one_and_writes_nothing() {
 
 fn cache_loads(parents: usize) {
     let dir = tempfile::tempdir().unwrap();
-    let root = dir.path().join(".horizon-cache/wasm");
+    let root = dir.path().join(".cache/wasm");
     let bytes =
         wat::parse_str("(module (func (export \"answer\") (result i32) i32.const 42))").unwrap();
     let barrier = std::sync::Barrier::new(parents);

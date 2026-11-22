@@ -34,7 +34,7 @@ const MAX_DECODED_BYTES: usize = 256 * 1024 * 1024;
 static NEXT_TEMP: AtomicU32 = AtomicU32::new(0);
 static DIR: OnceLock<PathBuf> = OnceLock::new();
 
-/// Keep snapshots in `dir` (the client passes `<game folder>/.horizon-cache`).
+/// Keep snapshots in `dir` (the client passes `<game folder>/.cache`).
 /// Without it (tests, tools, servers), `Behaviours::load` and `load_registry`
 /// always use the source loaders.
 pub(in crate::level) fn set_dir(dir: PathBuf) {
@@ -1023,7 +1023,7 @@ mod tests {
             return;
         };
         // The game's cache folder, apart from the resources.
-        let dir = root.0.join("game/.horizon-cache");
+        let dir = root.0.join("game/.cache");
         let registry = super::super::load_registry(&root.0).unwrap();
         // What `data::load` does once `set_dir` gave it a folder.
         let load_or_build = || {
@@ -1124,7 +1124,7 @@ mod tests {
         )
         .unwrap();
         // The game's cache folder, apart from the resources.
-        let dir = root.0.join("game/.horizon-cache");
+        let dir = root.0.join("game/.cache");
         assert!(load_registry_from(&dir, &root.0).is_none());
         write_registry(&dir, &root.0, &registry, &flags).unwrap();
         assert!(

@@ -1046,5 +1046,8 @@
   "horizon.options.impulse_triggers": "Impulstriggere",
   "A tick when you break a block, as in Bedrock.": "Når du bryter en blokk, vibrerer den, som i Bedrock.",
   "A short buzz when you split a stack, as in Bedrock.": "En kort vibrasjon når du deler en stabel, som i Bedrock.",
-  "An Xbox One controller's triggers buzz with its handles.": "Triggerne på en Xbox One-kontroller vibrerer sammen med håndtakene."
+  "An Xbox One controller's triggers buzz with its handles.": "Triggerne på en Xbox One-kontroller vibrerer sammen med håndtakene.",
+  "horizon.littleskin.login": "Login",
+  "horizon.littleskin.waiting": "Waiting for authorization...",
+  "horizon.littleskin.failed": "Login failed, click to retry"
 }
